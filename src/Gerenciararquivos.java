@@ -21,7 +21,6 @@ class LocalDateAdapter implements JsonSerializer<LocalDate>, JsonDeserializer<Lo
     }
 }
 
-
 public class GerenciarArquivos {
     private static final JsonDeserializer<Transacao> ADAPTADOR_TRANSACAO =
             (json, tipo, contexto) -> {
@@ -71,7 +70,8 @@ public class GerenciarArquivos {
 
         try (FileReader leitor = new FileReader("Arquivo.json")) {
 
-            Type tipo = new TypeToken<List<Conta>>() {}.getType();
+            Type tipo = new TypeToken<List<Conta>>() {
+            }.getType();
 
             List<Conta> contas = gson.fromJson(leitor, tipo);
 
